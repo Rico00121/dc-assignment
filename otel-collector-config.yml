@@ -1,0 +1,36 @@
+receivers:
+  filelog:
+    include: [ /shared-logs/*.log ]
+    start_at: beginning
+    operators:
+      - type: json_parser
+        parse_from: body
+        timestamp:
+          parse_from: body.time
+          layout: "%Y-%m-%dT%H:%M:%S%z"
+
+processors:
+  batch:
+  resource:
+    attributes:
+      - key: container.name
+        value: nginx
+        action: upsert
+      - key: service.name
+        value: nginx
+        action: upsert
+
+exporters:
+  otlphttp:
+    endpoint: "http://loki:3100/otlp"
+    tls:
+      insecure: true
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    logs:
+      receivers: [filelog]
+      exporters: [otlphttp, debug]
+      processors: [batch, resource]

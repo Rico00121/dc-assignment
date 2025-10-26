@@ -1,0 +1,26 @@
+{
+  "name": "baas",
+  "version": "1.0.0",
+  "description": "Boolean as a Service",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --require ./instrumentation.js index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bullgit/baas.git"
+  },
+  "author": "Kevin Gimbel",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/bullgit/baas/issues"
+  },
+  "homepage": "https://github.com/bullgit/baas#readme",
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.66.0",
+    "@opentelemetry/exporter-prometheus": "^0.207.0",
+    "@opentelemetry/sdk-node": "^0.207.0"
+  }
+}
